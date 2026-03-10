@@ -1,12 +1,27 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import connection.DbConnectionFactory;
+import dao.LibroDao;
+import model.Libro;
+
+import java.util.List;
+
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
+        String url = "jdbc:postgresql://localhost:5432/proyectoJDBC";
+        String user = "postgres";
+        String password = "postgres";
+
+        LibroDao dao = new LibroDao(new DbConnectionFactory(url, user, password));
+
+        System.out.println("=== SEARCH BY TITULO ===");
+
+        // Se prueba la búsqueda de libros cuyo título contenga el texto indicado.
+        List<Libro> encontrados = dao.searchByTitulo("harry");
+
+        // Se muestran por consola todos los libros encontrados.
+        encontrados.forEach(System.out::println);
     }
 }
